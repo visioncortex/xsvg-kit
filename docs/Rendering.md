@@ -233,7 +233,7 @@ says the host draws one, read "the editor draws it over the kit's layer".
 
 Vendored v1 modules (`src/vendor/`, synced-from headers + CI drift check against
 `../xsvg/packages/xsvg-viewer/src`): `bboxInRoot` and the measurement seams
-(canvas measure/metrics, raster probe, opentype.js outline). These must be
+(canvas measure/metrics, raster probe, fontkit outline). These must be
 behavior-identical to upstream.
 
 The **camera** (`src/camera.ts`, `host.camera`) is the kit's own. It holds the
