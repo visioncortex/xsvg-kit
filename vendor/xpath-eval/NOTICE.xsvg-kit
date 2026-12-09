@@ -1,0 +1,12 @@
+xpath-eval 0.4.0, distributed under the accompanying MIT LICENSE.
+Source: https://crates.io/crates/xpath-eval/0.4.0
+Archive SHA-256: a0e07c58bce5115b6c27a0d0096fe2d3ee728eca604d33626d06c8654d05173e
+Upstream: https://github.com/casoon/barrierlab/tree/5d75224886e863066b1d79c4e759d34ab01d60bf/crates/xpath-eval
+
+Kit changes: static namespace validation in the parser, a default-inert work
+accounting hook on Node and checks in XPath 1.0 evaluation. Keep these changes
+when refreshing the vendor directory. The kit adapter uses XPath 1.0 only.
+
+For reproducible offline integration tests, tests/common/{xpath,position}.rs
+are the MIT-licensed xml-adapters test support from the same upstream revision,
+with the Position import adjusted. These files are compiled only for tests.

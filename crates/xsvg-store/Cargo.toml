@@ -1,0 +1,20 @@
+[package]
+name = "xsvg-store"
+version = "0.0.0"
+edition = "2021"
+description = "Persistence wire types, codecs and the write-behind debouncer for xsvg documents — no I/O. See docs/Format.md."
+license = "GPL-3.0-only"
+
+[features]
+fuzzing = ["xsvg-edit/fuzzing"]
+
+[dependencies]
+blake3 = "1"
+xsvg-dom = { path = "../xsvg-dom" }
+xsvg-edit = { path = "../xsvg-edit" }
+xsvg-history = { path = "../xsvg-history" }
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", features = ["use-std"] }
+
+[dev-dependencies]
+proptest = "1"

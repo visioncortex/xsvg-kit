@@ -1,0 +1,90 @@
+[package]
+name = "xsvg-kit-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+license = "GPL-3.0-only"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+arbitrary = { version = "1", features = ["derive"] }
+xsvg-dom = { path = "../crates/xsvg-dom", features = ["fuzzing"] }
+xsvg-edit = { path = "../crates/xsvg-edit", features = ["fuzzing"] }
+xsvg-history = { path = "../crates/xsvg-history" }
+xsvg-store = { path = "../crates/xsvg-store" }
+xsvg-store-log = { path = "../crates/xsvg-store-log" }
+xsvg-render = { path = "../crates/xsvg-render" }
+xsvg-core = { path = "../../xsvg/crates/xsvg-core", features = ["compile", "test-doubles"] }
+tempfile = "3"
+
+# standalone workspace — the root workspace does not include fuzz targets
+[workspace]
+
+[[bin]]
+name = "op_decode"
+path = "fuzz_targets/op_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "op_stream_apply"
+path = "fuzz_targets/op_stream_apply.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "linearization_convergence"
+path = "fuzz_targets/linearization_convergence.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "batch_decode"
+path = "fuzz_targets/batch_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "snapshot_decode"
+path = "fuzz_targets/snapshot_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "store_ingest"
+path = "fuzz_targets/store_ingest.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "archive_ingest"
+path = "fuzz_targets/archive_ingest.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "segment_decode"
+path = "fuzz_targets/segment_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "lifecycle"
+path = "fuzz_targets/lifecycle.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "xml_import"
+path = "fuzz_targets/xml_import.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "render_incremental"
+path = "fuzz_targets/render_incremental.rs"
+test = false
+doc = false

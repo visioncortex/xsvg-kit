@@ -1,0 +1,7 @@
+# The engine's one known panic traps the module and a memory storm that
+# slipped its pre-check grows without bound (xsvg-path-ops README): the
+# linear memory is capped at link time so a storm hits the cap, not the
+# machine. wasm-pack builds from this directory, so the flag applies to
+# this crate's builds only.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=--max-memory=268435456"]

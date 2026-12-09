@@ -1,0 +1,12 @@
+[package]
+name = "xsvg-path"
+version = "0.0.0"
+edition = "2021"
+description = "Path geometry for the xsvg editor: parse and format SVG path data, anchors by ordinal (xsvg §5.4), curve handles, and the edit operations Direct Select performs — d in, d out."
+license = "GPL-3.0-only"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"

@@ -1,0 +1,13 @@
+{
+  "name": "@visioncortex/xsvg-kit-bindings",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "wasm:dev": "wasm-pack build ../../crates/xsvg-kit-wasm --dev --target web --out-dir ../../packages/wasm/pkg",
+    "wasm:node": "wasm-pack build ../../crates/xsvg-kit-wasm --dev --target nodejs --out-dir ../../packages/wasm/pkg-node",
+    "wasm:pathops": "wasm-pack build ../../crates/xsvg-pathops-wasm --release --target web --out-dir ../../packages/wasm/pkg-pathops",
+    "wasm:pathops:node": "wasm-pack build ../../crates/xsvg-pathops-wasm --release --target nodejs --out-dir ../../packages/wasm/pkg-pathops-node",
+    "test:bridge": "npm run wasm:node && node ../../scripts/bridge-roundtrip.mjs && cargo test -p xsvg-store-log --test bridge -- --ignored",
+    "wasm:bench": "wasm-pack build ../../crates/xsvg-kit-wasm --release --target nodejs --out-dir ../../packages/wasm/pkg-bench"
+  }
+}

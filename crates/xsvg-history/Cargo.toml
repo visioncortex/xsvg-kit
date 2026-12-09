@@ -1,0 +1,14 @@
+[package]
+name = "xsvg-history"
+version = "0.0.0"
+edition = "2021"
+description = "In-memory commit DAG, refs, undo groups and replay planning for xsvg documents. See docs/History.md."
+license = "GPL-3.0-only"
+
+[dependencies]
+xsvg-dom = { path = "../xsvg-dom" }
+xsvg-edit = { path = "../xsvg-edit" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+proptest = "1"

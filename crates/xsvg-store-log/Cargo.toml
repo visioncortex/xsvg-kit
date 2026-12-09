@@ -1,0 +1,20 @@
+[package]
+name = "xsvg-store-log"
+version = "0.0.0"
+edition = "2021"
+description = "The xsvg document store: an append-only set of content-addressed commit segments plus a private working set. The codec version bytes are the executable form of docs/Store.md."
+license = "GPL-3.0-only"
+
+[dependencies]
+xsvg-store = { path = "../xsvg-store" }
+xsvg-dom = { path = "../xsvg-dom" }
+xsvg-edit = { path = "../xsvg-edit" }
+serde_json = "1"
+tempfile = "3"
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", features = ["use-std"] }
+blake3 = "1"
+crc32fast = "1"
+
+[dev-dependencies]
+xsvg-history = { path = "../xsvg-history" }

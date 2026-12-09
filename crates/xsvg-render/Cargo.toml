@@ -1,0 +1,17 @@
+[package]
+name = "xsvg-render"
+version = "0.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "xsvg-kit incremental render layer: dirty classifier, delta assembly, verifier (docs/Rendering.md)"
+
+[dependencies]
+xsvg-dom = { path = "../xsvg-dom" }
+xsvg-edit = { path = "../xsvg-edit" }
+xsvg-core = { path = "../../../xsvg/crates/xsvg-core", features = ["compile"] }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+xsvg-store = { path = "../xsvg-store" }
+xsvg-history = { path = "../xsvg-history" }
+xsvg-core = { path = "../../../xsvg/crates/xsvg-core", features = ["compile", "test-doubles"] }

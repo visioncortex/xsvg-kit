@@ -1,0 +1,15 @@
+[package]
+name = "xsvg-pathops-wasm"
+version = "0.0.0"
+edition = "2021"
+description = "The curve-keeping boolean algebra (xsvg-path-ops) as its own wasm module, for a host to run in a Worker with a memory cap and a timeout: never linked into the module that holds the document."
+license = "GPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+xsvg-path-ops = { path = "../../../xsvg/crates/xsvg-path-ops" }
+wasm-bindgen = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

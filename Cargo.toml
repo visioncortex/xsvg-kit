@@ -1,0 +1,41 @@
+# xsvg-kit — the editor core for xsvg (what WebKit is for HTML).
+# Sibling checkout of ../xsvg is required (path dependencies on xsvg-core).
+# Crate layout per docs/Vision.md §4; crates land milestone by milestone (docs/Plan in
+# the project plan; M1 starts with the file-format foundations).
+[workspace]
+resolver = "2"
+exclude = ["vendor/xpath-eval"]
+members = [
+    "crates/xsvg-dom-query",
+    "crates/xsvg-dom",
+    "crates/xsvg-edit",
+    "crates/xsvg-history",
+    "crates/xsvg-store",
+    "crates/xsvg-store-log",
+    "crates/xsvg-render",
+    "crates/xsvg-path",
+    "crates/xsvg-kit-wasm",
+    "crates/xsvg-pathops-wasm",
+]
+
+[profile.release]
+opt-level = "s"   # wasm bundle size matters (match ../xsvg policy)
+lto = true
+codegen-units = 1
+
+# The dev build is what an editor runs all day (`wasm:dev`), and a render
+# flush serializes and parses the whole document: at opt-level 0 that flush
+# was 7x slower than optimized (46 ms against 6 ms on a 4,000-shape
+# document, measured natively). So the code on that path is optimized in
+# dev too — every dependency (the XML parser, the compiler, the mesh math)
+# and the two kit crates a flush runs through. They keep debug assertions,
+# overflow checks and debug info; the other editor crates keep their plain
+# debug profile.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.xsvg-dom]
+opt-level = 2
+
+[profile.dev.package.xsvg-render]
+opt-level = 2

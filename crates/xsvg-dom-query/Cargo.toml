@@ -1,0 +1,13 @@
+[package]
+name = "xsvg-dom-query"
+version = "0.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Read-only XPath queries over retained XSVG documents"
+
+[dependencies]
+xsvg-dom = { path = "../xsvg-dom" }
+xpath-eval = { path = "../../vendor/xpath-eval" }
+
+[dev-dependencies]
+xsvg-edit = { path = "../xsvg-edit" }

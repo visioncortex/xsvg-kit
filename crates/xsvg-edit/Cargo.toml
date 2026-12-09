@@ -1,0 +1,22 @@
+[package]
+name = "xsvg-edit"
+version = "0.0.0"
+edition = "2021"
+description = "Ops, transactions and change events for xsvg documents. See docs/Transactions.md and docs/Format.md."
+license = "GPL-3.0-only"
+
+[features]
+# Derives `arbitrary::Arbitrary` on the op types for fuzz targets.
+fuzzing = ["dep:arbitrary", "xsvg-dom/fuzzing"]
+
+[dependencies]
+xsvg-dom = { path = "../xsvg-dom" }
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", features = ["use-std"] }
+roxmltree = "0.20"
+arbitrary = { version = "1", features = ["derive"], optional = true }
+
+[dev-dependencies]
+proptest = "1"
+# the v1 compiler, for corpus compile-parity (docs/Testing.md §4)
+xsvg-core = { path = "../../../xsvg/crates/xsvg-core", features = ["compile", "test-doubles"] }
