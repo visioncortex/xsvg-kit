@@ -375,6 +375,35 @@ The store reports liveness through `referenced_assets()` /
 baseline tree. Collecting is the application's decision. Compaction that folds
 away the only ops mentioning an asset makes it a candidate.
 
+### Tiled raster asset versions
+
+Project journal asset entries identify their payload by its BLAKE3 hash. An
+ordinary imported image or whole-image replacement stores the original file.
+A brush version stores a UTF-8 JSON record with MIME type
+`application/vnd.xsvg.raster-tiles+json`. Its hash identifies the record bytes.
+The version's image MIME in the raster family describes its portable image view.
+
+    {"version":1,"parent":"<hash>","width":160,"height":128,"tiles":[{"index":2,"hash":"<hash>"}]}
+
+The parent is another record or a whole image with the same pixel dimensions.
+Indices are unique, strictly increasing and row-major on a 64 × 64 grid. Each
+tile is a complete replacement, clipped at the right and bottom image edges.
+Its hash identifies the exact bytes of an ordinary lossless PNG or lossless
+WebP image. Tile-only entries use MIME `application/vnd.xsvg.raster-tile` in
+the journal so asset browsers can omit them. A tile that is also an ordinary
+asset may keep its ordinary image MIME. All records and tiles occupy the usual
+`assets/<hash>` entries. Identical bytes share one entry across versions.
+Project-level collection must also retain each recorded version and its
+transitive parent and tile hashes. The tree reference queries above inspect
+document operations and baselines only.
+
+To read a version, take the newest replacement for each index on its own
+parent chain and fill the remaining pixels from the base image. A consumer
+may encode those pixels for display or standalone export. The resulting file's
+bytes have no role in the identity of the version.
+
+Packed projects containing these records use manifest codec 3. Codec 2 was an unreleased prototype.
+
 ## 10. Versioning & migration
 
 - Codec version bytes gate every file kind (segment, baseline, refs, packed

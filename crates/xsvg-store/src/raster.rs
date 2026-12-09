@@ -6,6 +6,46 @@ use std::collections::{BTreeMap, BTreeSet};
 use xsvg_dom::{Dom, RawName, DOC_NODE};
 
 pub const RASTER_SCHEME: &str = "stylus-raster://";
+
+pub const TILE_RECIPE_MIME: &str = "application/vnd.xsvg.raster-tiles+json";
+pub const TILE_SIZE: u32 = 64;
+
+/// Physical image storage for a sparse version. Tile codecs and display
+/// representations are chosen by the host. See docs/Store.md §9.
+#[derive(Serialize, Deserialize, Debug)]
+pub struct TileRecipe {
+    pub version: u8,
+    pub parent: String,
+    pub width: u32,
+    pub height: u32,
+    pub tiles: Vec<TileRef>,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct TileRef {
+    pub index: u64,
+    pub hash: String,
+}
+
+impl TileRecipe {
+    pub fn validate(&self, contains: impl Fn(&str) -> bool) -> bool {
+        let valid = |hash: &str| parse_asset_hex(hash).is_some() && contains(hash);
+        let count =
+            u64::from(self.width.div_ceil(TILE_SIZE)) * u64::from(self.height.div_ceil(TILE_SIZE));
+        self.version == 1
+            && valid(&self.parent)
+            && !self.tiles.is_empty()
+            && self
+                .tiles
+                .iter()
+                .all(|tile| tile.index < count && valid(&tile.hash))
+            && self
+                .tiles
+                .windows(2)
+                .all(|pair| pair[0].index < pair[1].index)
+    }
+}
+
 fn valid_id(id: &str) -> bool {
     crate::parse_doc_hex(id).is_some()
 }
@@ -201,6 +241,35 @@ pub fn binding_attrs(
 mod tests {
     use super::*;
     use xsvg_edit::{import_xml, SiteClock};
+
+    #[test]
+    fn tile_recipe_validates_sparse_edges_and_dependencies() {
+        let base = "ab".repeat(32);
+        let hash = "cd".repeat(32);
+        let tile = |index| TileRef {
+            index,
+            hash: hash.clone(),
+        };
+        let mut recipe = TileRecipe {
+            version: 1,
+            parent: base.clone(),
+            width: 129,
+            height: 65,
+            tiles: vec![tile(2), tile(5)],
+        };
+        assert!(recipe.validate(|key| key == base || key == hash));
+        assert!(!recipe.validate(|key| key == base));
+        assert!(!recipe.validate(|key| key == hash));
+        for invalid in [
+            vec![tile(6)],
+            vec![tile(2), tile(2)],
+            vec![tile(3), tile(1)],
+            vec![],
+        ] {
+            recipe.tiles = invalid;
+            assert!(!recipe.validate(|_| true));
+        }
+    }
 
     #[test]
     fn independent_copies_and_prefix_collisions_keep_separate_ids() {

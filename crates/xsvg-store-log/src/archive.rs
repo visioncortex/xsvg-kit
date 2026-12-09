@@ -33,7 +33,7 @@ pub const ASSET_PREFIX: &str = "assets/";
 /// holds a complete piece set per linked document.
 pub const DOCS_PREFIX: &str = "docs/";
 
-pub const MANIFEST_CODEC_VERSION: u8 = 1;
+pub const MANIFEST_CODEC_VERSION: u8 = 3;
 
 #[derive(Clone, PartialEq, Eq, Debug, Serialize, Deserialize)]
 pub struct Manifest {
@@ -44,7 +44,13 @@ pub struct Manifest {
 
 impl Manifest {
     pub fn encode(&self) -> Vec<u8> {
-        let out = vec![MANIFEST_CODEC_VERSION];
+        self.encode_raster_tiles(false)
+    }
+
+    /// The container pieces remain ordinary assets. Flag projects whose
+    /// raster bindings can resolve to a tile recipe rather than an image.
+    pub fn encode_raster_tiles(&self, tiled: bool) -> Vec<u8> {
+        let out = vec![if tiled { MANIFEST_CODEC_VERSION } else { 1 }];
         postcard::to_extend(self, out).expect("postcard encode of Manifest cannot fail")
     }
 
@@ -58,7 +64,7 @@ impl Manifest {
                 version,
             });
         }
-        if version != MANIFEST_CODEC_VERSION {
+        if version != 1 && version != MANIFEST_CODEC_VERSION {
             return Err(StoreError::Corrupt(format!(
                 "unknown manifest version {version}"
             )));
