@@ -64,6 +64,25 @@ fn json_out(v: serde_json::Value) -> JsValue {
     JsValue::from_str(&v.to_string())
 }
 
+fn style_utf16_range(
+    tx: &mut xsvg_edit::Txn<'_>,
+    id: NodeId,
+    start: usize,
+    end: usize,
+    name: &str,
+    value: Option<&str>,
+) -> Result<(), xsvg_edit::EditError> {
+    let text = runs::editable_value(tx.dom(), id);
+    runs::style_text_range(
+        tx,
+        id,
+        utf16_to_byte(&text, start),
+        utf16_to_byte(&text, end),
+        name,
+        value,
+    )
+}
+
 /// JS string indices are UTF-16 code units; the DOM's strings are UTF-8.
 fn utf16_to_byte(s: &str, off: usize) -> usize {
     let mut u = 0usize;
@@ -1353,6 +1372,20 @@ impl KitDoc {
         })
     }
 
+    /// Apply a run style while a gesture is open. Offsets use JS UTF-16 units.
+    #[wasm_bindgen(js_name = txnStyleTextRange)]
+    pub fn txn_style_text_range(
+        &mut self,
+        node: &str,
+        start: usize,
+        end: usize,
+        name: &str,
+        value: Option<String>,
+    ) -> Result<(), JsError> {
+        let id = nid(node)?;
+        self.txn_step(move |tx| style_utf16_range(tx, id, start, end, name, value.as_deref()))
+    }
+
     #[wasm_bindgen(js_name = txnSetText)]
     pub fn txn_set_text(&mut self, node: &str, text: &str) -> Result<(), JsError> {
         let id = nid(node)?;
@@ -1866,15 +1899,7 @@ impl KitDoc {
         let id = nid(node)?;
         let name = name.to_owned();
         self.edit(label, coalesce, move |tx| {
-            let val = runs::editable_value(tx.dom(), id);
-            runs::style_text_range(
-                tx,
-                id,
-                utf16_to_byte(&val, start),
-                utf16_to_byte(&val, end),
-                &name,
-                value.as_deref(),
-            )
+            style_utf16_range(tx, id, start, end, &name, value.as_deref())
         })
     }
 
