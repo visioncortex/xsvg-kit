@@ -2426,6 +2426,39 @@ impl KitDoc {
             .collect::<Vec<_>>()))
     }
 
+    /// Standalone source extraction uses compiler offsets from this exact serialization.
+    #[wasm_bindgen(js_name = extractArtboards)]
+    pub fn extract_artboards(
+        &self,
+        nodes: Vec<String>,
+        frame: &[f64],
+        transparent: bool,
+    ) -> Result<String, JsError> {
+        let ser = serialize(&self.repo.dom, WhitespaceMode::Verbatim);
+        let ids = nodes
+            .iter()
+            .map(|id| nid(id))
+            .collect::<Result<std::collections::HashSet<_>, _>>()?;
+        let offsets: Vec<_> = ser
+            .starts
+            .iter()
+            .filter_map(|(at, id)| ids.contains(id).then_some(*at))
+            .collect();
+        if offsets.len() != ids.len() {
+            return Err(JsError::new("An export artboard is unavailable."));
+        }
+        let frame = if frame.is_empty() {
+            None
+        } else {
+            Some(
+                frame
+                    .try_into()
+                    .map_err(|_| JsError::new("Invalid export frame."))?,
+            )
+        };
+        xsvg_core::extract_artboards(&ser.text, &offsets, frame, transparent).map_err(err)
+    }
+
     #[wasm_bindgen(js_name = exportXsvg)]
     pub fn export_xsvg(&self) -> String {
         serialize(&self.repo.dom, WhitespaceMode::Verbatim).text
@@ -2603,4 +2636,14 @@ impl Default for KitDoc {
     fn default() -> Self {
         Self::new()
     }
+}
+
+#[wasm_bindgen(js_name = trimSvgDefinitions)]
+pub fn trim_svg_definitions(source: &str) -> Result<String, JsError> {
+    xsvg_core::trim_svg_definitions(source).map_err(err)
+}
+
+#[wasm_bindgen(js_name = trimXsvgDefinitions)]
+pub fn trim_xsvg_definitions(source: &str) -> Result<String, JsError> {
+    xsvg_core::trim_xsvg_definitions(source).map_err(err)
 }
