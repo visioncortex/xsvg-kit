@@ -1,7 +1,7 @@
-# xsvg-kit — the editor core for xsvg (what WebKit is for HTML).
-# The compiler comes from crates.io (xsvg-core 0.3.2); no checkout of xsvg is needed.
-# Crate layout per docs/Vision.md §4; crates land milestone by milestone (docs/Plan in
-# the project plan; M1 starts with the file-format foundations).
+# xsvg-kit: the .xsvgproj project format and the engine that edits it.
+# The compiler comes from crates.io (xsvg-core); every crate shares one version,
+# set by scripts/bump.mjs. vendor/xpath-eval is a patched dependency of
+# xsvg-dom-query, kept out of the workspace.
 [workspace]
 resolver = "2"
 exclude = ["vendor/xpath-eval"]

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Copy the root README into every publishable crate, the `readme` crates.io
-// shows. Run by bump.mjs and publish.sh; the copies are committed.
+// Copy the root README and LICENSE into every publishable crate: the README
+// is the page crates.io shows, and the GPL's text has to travel with each
+// published package. Run by bump.mjs and publish.sh; the copies are committed.
 import { copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,8 @@ const meta = JSON.parse(execFileSync("cargo", ["metadata", "--no-deps", "--forma
 for (const p of meta.packages) {
   if (Array.isArray(p.publish) && p.publish.length === 0) continue;
   const dir = dirname(p.manifest_path);
-  copyFileSync(join(root, "README.md"), join(dir, "README.md"));
-  console.log(`  ${dir.slice(root.length + 1)}/README.md`);
+  for (const f of ["README.md", "LICENSE"]) {
+    copyFileSync(join(root, f), join(dir, f));
+    console.log(`  ${dir.slice(root.length + 1)}/${f}`);
+  }
 }
