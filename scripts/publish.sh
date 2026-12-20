@@ -115,9 +115,32 @@ publish_rust() {
   while IFS= read -r crate; do
     [[ -n "$crate" ]] || continue
     step "cargo publish -p $crate"
-    run cargo publish -p "$crate" ${dirty_flag[@]+"${dirty_flag[@]}"}
+    # a rerun after an interrupted release skips what is already up
+    if curl -sf -H "User-Agent: xsvg-kit-publish" "https://crates.io/api/v1/crates/$crate/$VERSION" >/dev/null; then
+      ok "$crate $VERSION is already on crates.io"
+      continue
+    fi
+    if (( DRY_RUN )); then run cargo publish -p "$crate" ${dirty_flag[@]+"${dirty_flag[@]}"}; continue; fi
+    # crates.io limits how many new crates an account creates in a burst
+    # (then about one per ten minutes): on a 429, wait and try again
+    local attempt log done=0
+    for attempt in $(seq 1 20); do
+      log="$(mktemp)"
+      printf '%s$ cargo publish -p %s%s\n' "$DIM" "$crate" "$RST"
+      if cargo publish -p "$crate" ${dirty_flag[@]+"${dirty_flag[@]}"} 2>&1 | tee "$log"; [[ ${PIPESTATUS[0]} -eq 0 ]]; then
+        rm -f "$log"; done=1; break
+      fi
+      if grep -q "429" "$log"; then
+        rm -f "$log"
+        warn "crates.io rate limit; trying $crate again in 2 minutes (attempt $attempt of 20)"
+        sleep 120
+        continue
+      fi
+      rm -f "$log"; die "cargo publish -p $crate failed"
+    done
+    (( done )) || die "crates.io still rate-limits $crate; rerun scripts/publish.sh later"
     # crates.io needs a moment to index a new version before a dependent can build
-    if (( ! DRY_RUN )); then info "waiting for the index to settle…"; sleep 15; fi
+    info "waiting for the index to settle…"; sleep 15
   done <<< "$crates"
 
   ok "Rust crates published"
