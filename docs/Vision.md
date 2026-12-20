@@ -2,7 +2,7 @@
 
 ## Mission
 
-**xsvg-kit is the open-source editor core for xsvg.** xsvg v1 (`../xsvg`) is the
+**xsvg-kit is the open-source editor core for xsvg.** xsvg v1 ([visioncortex/xsvg](https://github.com/visioncortex/xsvg)) is the
 *language* and *compiler*: a superset of SVG that lowers to static SVG.
 xsvg-kit adds:
 
@@ -24,7 +24,7 @@ way Safari is WebKit's.
 The kit **consumes** `xsvg-core` and relies on three v1
 contracts:
 
-- The **fragment invariant** ([../../xsvg/docs/Incremental.md](../../xsvg/docs/Incremental.md) §2):
+- The **fragment invariant** ([xsvg docs/Incremental.md](https://github.com/visioncortex/xsvg/blob/main/docs/Incremental.md) §2):
   a fragment compile of a top-level element is byte-identical to that element's span in
   the full compile.
 - The **degradation contract**: unknown/foreign content is preserved by the DOM and

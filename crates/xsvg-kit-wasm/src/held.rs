@@ -48,9 +48,9 @@ mod tests {
     #[test]
     fn editing_lines_are_the_compilers_blocks_over_the_dataset() {
         let dir =
-            std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../xsvg/dataset");
+            std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/dataset");
         let mut boxes = 0;
-        for entry in std::fs::read_dir(&dir).expect("dataset present (sibling checkout)") {
+        for entry in std::fs::read_dir(&dir).expect("fixtures/dataset present") {
             let path = entry.unwrap().path();
             if path.extension().and_then(|e| e.to_str()) != Some("xsvg") {
                 continue;

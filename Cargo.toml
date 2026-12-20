@@ -1,5 +1,5 @@
 # xsvg-kit — the editor core for xsvg (what WebKit is for HTML).
-# Sibling checkout of ../xsvg is required (path dependencies on xsvg-core).
+# The compiler comes from crates.io (xsvg-core 0.3.2); no checkout of xsvg is needed.
 # Crate layout per docs/Vision.md §4; crates land milestone by milestone (docs/Plan in
 # the project plan; M1 starts with the file-format foundations).
 [workspace]
@@ -19,7 +19,7 @@ members = [
 ]
 
 [profile.release]
-opt-level = "s"   # wasm bundle size matters (match ../xsvg policy)
+opt-level = "s"   # wasm bundle size matters (match the xsvg repository's policy)
 lto = true
 codegen-units = 1
 

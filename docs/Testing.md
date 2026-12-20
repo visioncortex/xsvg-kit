@@ -88,7 +88,7 @@ Failing inputs are committed as regression seeds in `fuzz/regressions/`.
 
 ## 4. Corpus parity (every CI run)
 
-For every `../xsvg/dataset/*.xsvg` (~63 files):
+For every `fixtures/dataset/*.xsvg` (52 files, the xsvg-core 0.3.2 dataset):
 
 1. model round-trip: `parse(serialize(parse(f))) ≡ parse(f)` (content hash, id-free);
 2. **compile parity**: keyed compiles (keys by document order, sourcemap on) of
@@ -247,6 +247,6 @@ equals the bookkeeping after every delta.
   BigInt ids, event delivery).
 - `wasm-pack build` web + nodejs; vitest (host reconcile, linkedom).
 - Nightly: fuzz job (§2, time-boxed per target), corpus mutation fuzz (§6, larger
-  budget), `../xsvg` drift check for vendored modules.
-- Upstream extensions land with their own tests in `../xsvg` CI (keyed canary
+  budget), drift check of vendored modules against xsvg.
+- Upstream extensions land with their own tests in xsvg's CI (keyed canary
   variant, `dependents_multi` == union property, fragment theme fix regression).

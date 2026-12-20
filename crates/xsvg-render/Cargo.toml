@@ -8,10 +8,10 @@ description = "xsvg-kit incremental render layer: dirty classifier, delta assemb
 [dependencies]
 xsvg-dom = { path = "../xsvg-dom" }
 xsvg-edit = { path = "../xsvg-edit" }
-xsvg-core = { path = "../../../xsvg/crates/xsvg-core", features = ["compile"] }
+xsvg-core = { version = "0.3.2", features = ["compile"] }
 serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
 xsvg-store = { path = "../xsvg-store" }
 xsvg-history = { path = "../xsvg-history" }
-xsvg-core = { path = "../../../xsvg/crates/xsvg-core", features = ["compile", "test-doubles"] }
+xsvg-core = { version = "0.3.2", features = ["compile", "test-doubles"] }

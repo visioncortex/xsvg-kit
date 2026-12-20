@@ -19,4 +19,4 @@ arbitrary = { version = "1", features = ["derive"], optional = true }
 [dev-dependencies]
 proptest = "1"
 # the v1 compiler, for corpus compile-parity (docs/Testing.md §4)
-xsvg-core = { path = "../../../xsvg/crates/xsvg-core", features = ["compile", "test-doubles"] }
+xsvg-core = { version = "0.3.2", features = ["compile", "test-doubles"] }

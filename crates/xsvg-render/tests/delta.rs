@@ -433,8 +433,8 @@ fn empty_document_takes_a_total_empty_full() {
 fn corpus_smoke_full_then_quiescent() {
     // a real dataset file through the full path + verifier
     let path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../xsvg/dataset/connectors.xsvg");
-    let text = std::fs::read_to_string(path).expect("dataset present (sibling checkout)");
+        .join("../../fixtures/dataset/connectors.xsvg");
+    let text = std::fs::read_to_string(path).expect("fixtures/dataset present");
     let repo = repo_of(&text);
     let mut st = RenderState::new();
     let d = take(&mut st, &repo);

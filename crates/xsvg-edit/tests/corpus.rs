@@ -1,6 +1,6 @@
 //! Corpus parity — docs/Testing.md §4, the M4 exit gate.
 //!
-//! For every ../xsvg/dataset/*.xsvg file:
+//! For every fixtures/dataset/*.xsvg file:
 //!   1. model round-trip: parse → serialize → parse ≡ (content hash, id-free)
 //!   2. compile parity: keyed compiles of original vs serialized are
 //!      **byte-equal** (keys assigned by document order on each side, so
@@ -39,9 +39,9 @@ fn keys_by_doc_order(input: &str) -> MapKeys {
 }
 
 fn dataset() -> Vec<PathBuf> {
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../xsvg/dataset");
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/dataset");
     let mut files: Vec<PathBuf> = std::fs::read_dir(&dir)
-        .expect("sibling ../xsvg checkout with dataset/")
+        .expect("fixtures/dataset present")
         .filter_map(|e| e.ok())
         .map(|e| e.path())
         .filter(|p| p.extension().is_some_and(|x| x == "xsvg"))

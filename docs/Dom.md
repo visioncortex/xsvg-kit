@@ -133,7 +133,7 @@ Round-trip is not byte-identical. The contract:
    ignoring `NodeId`: names, namespaces, attr order+values, text, comments, PIs).
 2. **Compile parity**: keyed compiles of original and
    serialized text, with keys assigned by document order on each side, are
-   **byte-equal** across the entire `../xsvg/dataset/` corpus, sourcemap ON.
+   **byte-equal** across the entire `fixtures/dataset/` corpus, sourcemap ON.
 3. **Fragment-span parity**: for every reported top-level span,
    `compile_fragment_impl(text, span.start)` equals the corresponding slice of the full
    compile.

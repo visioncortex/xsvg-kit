@@ -3,7 +3,7 @@
 **Status: normative** for the compile pipeline, the RenderDelta protocol, and the JS
 host's patching contract. Crates/packages: `xsvg-render`, `xsvg-kit-wasm`,
 `../Stylus/frontend/host`. Extends
-[../../xsvg/docs/Incremental.md](../../xsvg/docs/Incremental.md) (v1: the engine
+[xsvg docs/Incremental.md](https://github.com/visioncortex/xsvg/blob/main/docs/Incremental.md) (v1: the engine
 invariant and the wasm API).
 
 Pipeline per committed transaction:
@@ -232,7 +232,7 @@ Everything else shown there is the editor's: it appends its own groups to
 says the host draws one, read "the editor draws it over the kit's layer".
 
 Vendored v1 modules (`src/vendor/`, synced-from headers + CI drift check against
-`../xsvg/packages/xsvg-viewer/src`): `bboxInRoot` and the measurement seams
+xsvg's `packages/xsvg-viewer/src`): `bboxInRoot` and the measurement seams
 (canvas measure/metrics, raster probe, fontkit outline). These must be
 behavior-identical to upstream.
 

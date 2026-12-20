@@ -1,5 +1,5 @@
 //! The incremental path against the whole corpus (docs/Rendering.md §6): every
-//! sibling-checkout dataset document takes a sweep of edits — typing, attribute
+//! fixtures/dataset document takes a sweep of edits — typing, attribute
 //! nudges, restacks, hides, removals, duplicates, moves, undo and redo, then a
 //! keystroke into every text run — and
 //! after EVERY flush `verify()` demands the delta-maintained cache equal a
@@ -207,9 +207,9 @@ fn sweep_one(doc: &mut Doc, el: NodeId, k: usize) {
 
 #[test]
 fn every_corpus_document_stays_byte_identical_under_edits() {
-    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../xsvg/dataset");
+    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/dataset");
     let mut paths: Vec<_> = std::fs::read_dir(&dir)
-        .expect("dataset present (sibling checkout)")
+        .expect("fixtures/dataset present")
         .filter_map(|e| e.ok().map(|e| e.path()))
         .filter(|p| p.extension().and_then(|e| e.to_str()) == Some("xsvg"))
         .collect();

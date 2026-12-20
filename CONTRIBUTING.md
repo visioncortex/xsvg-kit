@@ -10,7 +10,7 @@ project's copyright in one place, which lets Seafire accommodate users the GPL
 doesn't fit. It will be linked from the PR template. Until then, open an issue
 before starting significant work.
 
-Contributions to the [xsvg](../xsvg) repo (the MIT-licensed format/compiler) are
+Contributions to the [xsvg](https://github.com/visioncortex/xsvg) repo (the MIT-licensed format/compiler) are
 under that repo's own terms. Upstream extensions driven by kit work (e.g. the
 NodeKeys seam) land there as MIT.
 
