@@ -16,43 +16,25 @@
 
 ## What is xsvg-kit?
 
-[xsvg](https://github.com/visioncortex/xsvg) is a superset of SVG and a
-compiler that lowers it to plain SVG. xsvg-kit turns xsvg documents into
-projects: stored with every edit ever made, able to branch and travel back
-in time, and carrying their own assets.
+[xsvg](https://github.com/visioncortex/xsvg) compiles a superset of SVG to
+plain SVG. xsvg-kit turns xsvg documents into projects with full history.
 
-A `.xsvgproj` is a single file (a tar archive). Inside:
+Think of a `.xsvgproj` as a git repository for vector graphics, where every
+action is a commit. It is one tar file holding:
 
-- **Documents.** One root document and any number of linked drawings, each
-  an xsvg tree with stable node ids.
-- **History.** Every change is an operation in an append-only log of
-  content-addressed commits. Undo, redo, branches and checkouts are replays
-  of that log. Nothing is ever overwritten.
-- **Assets.** Images and fonts stored once by content hash. A raster image
-  keeps every version: a painted edit stores only the 64 × 64 pixel tiles it
-  changed, losslessly, on top of its parent version, and identical tiles are
-  stored once.
-- **Checkpoints.** Saved points across all documents of the project, so a
-  whole project can be restored to one moment.
+- **Documents**: a root document and linked drawings, with stable node ids.
+- **History**: an append-only log of content-addressed commits. Undo, redo,
+  branches and checkouts replay it; nothing is overwritten.
+- **Assets**: images and fonts, stored once by hash. Raster edits store only
+  the tiles they change.
+- **Checkpoints**: restore points across every document in the project.
 
-Two copies of a project combine by taking the union of their commits, so
-copies made on different machines never conflict at the storage level and
-both histories are kept. Merging two diverged branches into one result is
-designed for in the format but not built yet.
+Copies combine by the union of their commits, so they never conflict.
 
-xsvg-kit has no user interface. It is the engine that powers
-[Stylus](https://github.com/visioncortex/stylus), and it works just as well
-without an editor: open a project, query and edit it in
-transactions, move through its history, render any state to plain SVG, and
-write it back. That makes it suitable for automation, such as batch edits
-across projects, artwork generated from data, CI checks on design files, or
-agents editing a document headlessly with every change recorded and
-reversible.
-
-The building blocks are all in place; a single "open, edit, save" call is
-not yet. Today a native program opens a project through `xsvg-store-log`,
-loads a document into an `xsvg-history` repository and commits through
-`xsvg-edit`.
+xsvg-kit powers [Stylus](https://github.com/visioncortex/stylus) but needs no
+editor. Open a project, query it, edit it in transactions, move through its
+history, render it to SVG and save it: batch edits, generated artwork, CI
+checks, or agents whose every change is recorded and reversible.
 
 ## Packages & crates
 
@@ -65,21 +47,21 @@ loads a document into an `xsvg-history` repository and commits through
 | `xsvg-store-log` | crate · lib | The on-disk format: content-addressed commit segments, packed or as a directory |
 | `xsvg-render` | crate · lib | Incremental compilation: recompiles only what an edit touched |
 | `xsvg-path` | crate · lib | Path geometry and editing, path data in and out |
-| `xsvg-dom-query` | crate · lib | Read-only XPath queries over a document (not yet on crates.io) |
+| `xsvg-dom-query` | crate · lib | Read-only XPath queries over a document |
 | `xsvg-kit-wasm` | wasm | All of the above as one WebAssembly module for JavaScript hosts |
 | `xsvg-pathops-wasm` | wasm | The boolean path engine as a separate module, run in a worker |
 
-The format crates (`xsvg-dom` through `xsvg-store-log`) do not depend on
-the compiler; only rendering does. The library crates are on crates.io;
-the two WebAssembly modules, with their JavaScript bindings, are attached to
-each [GitHub release](https://github.com/visioncortex/xsvg-kit/releases).
-Every crate shares one version, whose major and minor match the xsvg
-release it builds on.
+Only `xsvg-render` depends on the compiler. The libraries are on crates.io;
+the wasm modules are attached to each
+[GitHub release](https://github.com/visioncortex/xsvg-kit/releases).
+
+All crates share one version. The 0.3 series builds on xsvg 0.3; patch
+numbers are independent.
 
 ## Development
 
-The compiler comes from crates.io (`xsvg-core` 0.3.2); the corpus tests
-read a copy of its dataset in `fixtures/dataset`.
+The compiler comes from crates.io. The corpus tests use a copy of its
+dataset in `fixtures/dataset` (refresh with `scripts/import-fixtures.mjs`).
 
 | Command | What it does |
 |---|---|
@@ -89,15 +71,12 @@ read a copy of its dataset in `fixtures/dataset`.
 | `npm run wasm:pathops --prefix packages/wasm` | the web worker bindings for boolean operations |
 | `cargo +nightly fuzz run <target>` | fuzz a decoder or the edit pipeline (run from `fuzz/`) |
 
-CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs
-`cargo fmt --check`, `cargo clippy -D warnings`, the Rust tests, both wasm
-targets, the bridge round trip and a minute of fuzzing on each push and
-pull request.
+[CI](.github/workflows/ci.yml) runs formatting, clippy, the tests, both wasm
+targets, the bridge round trip and a minute of fuzzing.
 
 ## Documentation
 
-The design documents in [`docs/`](docs) are normative: a change to an
-interface or to the format updates its document in the same commit.
+The design documents in [`docs/`](docs) are normative and change with the code.
 
 - [Architecture.md](docs/Architecture.md): what belongs in xsvg-kit and what belongs in an editor
 - [Format.md](docs/Format.md) · [Store.md](docs/Store.md): the logical and the physical file format
@@ -108,7 +87,5 @@ interface or to the format updates its document in the same commit.
 
 [GPL-3.0](LICENSE) © 2026 Seafire Software Limited.
 
-The xsvg format and compiler are MIT, so tools that only read documents can
-build on them freely. If the GPL does not fit what you are building, get in
-touch; other arrangements are possible. To contribute, see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+The xsvg format and compiler are MIT. If the GPL doesn't fit your use, get in
+touch. See [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.

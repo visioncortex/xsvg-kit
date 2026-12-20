@@ -4,8 +4,9 @@
 //   node scripts/bump.mjs 0.3.1
 //
 // Every workspace crate carries the version, and so does each path dependency
-// on another workspace crate (`cargo publish` needs it). The major and minor
-// follow the xsvg release the kit builds on. This rewrites those manifests,
+// on another workspace crate (`cargo publish` needs it). The series (0.3)
+// follows the xsvg series the kit builds on; the patch number is the kit's
+// own. This rewrites those manifests,
 // re-syncs the crate READMEs, refreshes Cargo.lock and stages the result,
 // then stops so the diff can be reviewed. Publishing is scripts/publish.sh.
 
