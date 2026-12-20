@@ -1,18 +1,20 @@
 [package]
 name = "xsvg-store"
-version = "0.0.0"
+version = "0.3.0"
 edition = "2021"
-description = "Persistence wire types, codecs and the write-behind debouncer for xsvg documents — no I/O. See docs/Format.md."
+description = "Wire types and codecs for xsvg project storage: commits, snapshots, project checkpoints and raster versions, with no I/O."
 license = "GPL-3.0-only"
+repository = "https://github.com/visioncortex/xsvg-kit"
+readme = "README.md"
 
 [features]
 fuzzing = ["xsvg-edit/fuzzing"]
 
 [dependencies]
 blake3 = "1"
-xsvg-dom = { path = "../xsvg-dom" }
-xsvg-edit = { path = "../xsvg-edit" }
-xsvg-history = { path = "../xsvg-history" }
+xsvg-dom = { path = "../xsvg-dom", version = "0.3.0" }
+xsvg-edit = { path = "../xsvg-edit", version = "0.3.0" }
+xsvg-history = { path = "../xsvg-history", version = "0.3.0" }
 serde = { version = "1", features = ["derive"] }
 postcard = { version = "1", features = ["use-std"] }
 

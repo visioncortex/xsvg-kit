@@ -17,7 +17,7 @@ xsvg-history = { path = "../crates/xsvg-history" }
 xsvg-store = { path = "../crates/xsvg-store" }
 xsvg-store-log = { path = "../crates/xsvg-store-log" }
 xsvg-render = { path = "../crates/xsvg-render" }
-xsvg-core = { path = "../../xsvg/crates/xsvg-core", features = ["compile", "test-doubles"] }
+xsvg-core = { version = "0.3.2", features = ["compile", "test-doubles"] }
 tempfile = "3"
 
 # standalone workspace — the root workspace does not include fuzz targets

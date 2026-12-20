@@ -1,13 +1,15 @@
 [package]
 name = "xsvg-history"
-version = "0.0.0"
+version = "0.3.0"
 edition = "2021"
-description = "In-memory commit DAG, refs, undo groups and replay planning for xsvg documents. See docs/History.md."
+description = "Commit graph, branches, undo groups and replay planning for xsvg documents."
 license = "GPL-3.0-only"
+repository = "https://github.com/visioncortex/xsvg-kit"
+readme = "README.md"
 
 [dependencies]
-xsvg-dom = { path = "../xsvg-dom" }
-xsvg-edit = { path = "../xsvg-edit" }
+xsvg-dom = { path = "../xsvg-dom", version = "0.3.0" }
+xsvg-edit = { path = "../xsvg-edit", version = "0.3.0" }
 serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]

@@ -1,0 +1,92 @@
+# Every gate the repo has, run on every push and pull request. Three jobs: the
+# Rust workspace (format, lints, tests, both wasm targets), the bridge round trip
+# (an edit made through the Node bindings, saved, and reopened by the native
+# store), and a minute of fuzzing on the project archive reader.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Pinned to the toolchain the project is developed on, so a new stable release
+  # (and the lints its clippy adds) cannot fail CI on code nobody touched. Raise it
+  # deliberately, together with the local toolchain. The fuzz job needs nightly.
+  RUST_TOOLCHAIN: "1.95.0"
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, tests, wasm targets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --workspace
+      - name: wasm32 targets
+        run: cargo build --target wasm32-unknown-unknown -p xsvg-kit-wasm -p xsvg-pathops-wasm
+      - name: Crates package cleanly
+        run: cargo package --workspace --exclude xsvg-dom-query --exclude xsvg-kit-wasm --exclude xsvg-pathops-wasm --no-verify
+
+  bridge:
+    name: Bridge (Node bindings to the native store)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: latest
+      - name: Edit, save and reopen across the bridge
+        run: npm run test:bridge --prefix packages/wasm
+
+  fuzz:
+    name: Fuzz (archive reader never panics, 60s)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: fuzz
+      - uses: taiki-e/cache-cargo-install-action@v2
+        with:
+          tool: cargo-fuzz
+      - name: Fuzz the project archive reader
+        working-directory: fuzz
+        run: |
+          mkdir -p corpus/archive_ingest
+          cargo fuzz run archive_ingest corpus/archive_ingest -- -max_total_time=60 -timeout=10
+      - name: Keep any crashing input
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-artifacts
+          path: fuzz/artifacts
+          if-no-files-found: ignore

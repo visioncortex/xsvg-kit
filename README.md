@@ -1,123 +1,114 @@
-# xsvg-kit
+<div align="center">
 
-**The editor core for [xsvg](https://github.com/visioncortex/xsvg) — what WebKit is for HTML.**
+  <img src="https://raw.githubusercontent.com/visioncortex/xsvg/main/assets/readme/visioncortex-banner.png">
+  <h1>xsvg-kit</h1>
 
-xsvg v1 is the language and compiler (`.xsvg` → plain SVG). xsvg-kit adds:
+  <p>
+    <strong>Read, write and edit <code>.xsvgproj</code> projects: vector graphics that carry their whole history</strong>
+  </p>
 
-- a retained **DOM**, the source of truth; text is derived.
-- a **transaction-based editing API** that records every mutation.
-- a **durable file format** holding the full editing history, with git-like
-  branches: **packed** as a single `.xsvgdoc` file (a tar) or **exploded** as
-  a store directory inside a workspace. Both forms merge by union.
-- **incremental compilation and rendering**: editing a node re-lowers one
-  fragment and patches the browser DOM through a JS host.
+  <p>The git repository for vector graphics, built on <a href="https://github.com/visioncortex/xsvg">xsvg</a>. It powers <a href="https://github.com/visioncortex/stylus">Stylus</a>.</p>
 
-## Design documents
+[![xsvg-store-log on crates.io](https://img.shields.io/crates/v/xsvg-store-log.svg?label=crates.io&color=blue)](https://crates.io/crates/xsvg-store-log)
+[![GPL-3.0 license](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
-| Doc | Covers |
+</div>
+
+## What is xsvg-kit?
+
+[xsvg](https://github.com/visioncortex/xsvg) is a superset of SVG and a
+compiler that lowers it to plain SVG. xsvg-kit turns xsvg documents into
+projects: stored with every edit ever made, able to branch and travel back
+in time, and carrying their own assets.
+
+A `.xsvgproj` is a single file (a tar archive). Inside:
+
+- **Documents.** One root document and any number of linked drawings, each
+  an xsvg tree with stable node ids.
+- **History.** Every change is an operation in an append-only log of
+  content-addressed commits. Undo, redo, branches and checkouts are replays
+  of that log. Nothing is ever overwritten.
+- **Assets.** Images and fonts stored once by content hash. A raster image
+  keeps every version: a painted edit stores only the 64 × 64 pixel tiles it
+  changed, losslessly, on top of its parent version, and identical tiles are
+  stored once.
+- **Checkpoints.** Saved points across all documents of the project, so a
+  whole project can be restored to one moment.
+
+Two copies of a project combine by taking the union of their commits, so
+copies made on different machines never conflict at the storage level and
+both histories are kept. Merging two diverged branches into one result is
+designed for in the format but not built yet.
+
+xsvg-kit has no user interface. It is the engine that powers
+[Stylus](https://github.com/visioncortex/stylus), and it works just as well
+without an editor: open a project, query and edit it in
+transactions, move through its history, render any state to plain SVG, and
+write it back. That makes it suitable for automation, such as batch edits
+across projects, artwork generated from data, CI checks on design files, or
+agents editing a document headlessly with every change recorded and
+reversible.
+
+The building blocks are all in place; a single "open, edit, save" call is
+not yet. Today a native program opens a project through `xsvg-store-log`,
+loads a document into an `xsvg-history` repository and commits through
+`xsvg-edit`.
+
+## Packages & crates
+
+| Name | Kind | What it is |
+|---|---|---|
+| `xsvg-dom` | crate · lib | The document tree: stable node ids, parse and serialize, the asset and document reference grammar |
+| `xsvg-edit` | crate · lib | Operations and transactions: the only write path |
+| `xsvg-history` | crate · lib | Commit graph, branches, undo groups, replay planning |
+| `xsvg-store` | crate · lib | Wire types and codecs for commits, snapshots, project checkpoints and raster versions |
+| `xsvg-store-log` | crate · lib | The on-disk format: content-addressed commit segments, packed or as a directory |
+| `xsvg-render` | crate · lib | Incremental compilation: recompiles only what an edit touched |
+| `xsvg-path` | crate · lib | Path geometry and editing, path data in and out |
+| `xsvg-dom-query` | crate · lib | Read-only XPath queries over a document (not yet on crates.io) |
+| `xsvg-kit-wasm` | wasm | All of the above as one WebAssembly module for JavaScript hosts |
+| `xsvg-pathops-wasm` | wasm | The boolean path engine as a separate module, run in a worker |
+
+The format crates (`xsvg-dom` through `xsvg-store-log`) do not depend on
+the compiler; only rendering does. The library crates are on crates.io;
+the two WebAssembly modules, with their JavaScript bindings, are attached to
+each [GitHub release](https://github.com/visioncortex/xsvg-kit/releases).
+Every crate shares one version, whose major and minor match the xsvg
+release it builds on.
+
+## Development
+
+The compiler comes from crates.io (`xsvg-core` 0.3.2); the corpus tests
+read a copy of its dataset in `fixtures/dataset`.
+
+| Command | What it does |
 |---|---|
-| [docs/Vision.md](docs/Vision.md) | mission, principles, relationship to xsvg v1 |
-| [docs/Architecture.md](docs/Architecture.md) | the line between the kit and an editor built on it: headless, primitives not features |
-| [docs/Format.md](docs/Format.md) | **the logical format** (normative): ids, ops, DAG, refs, linearization |
-| [docs/Store.md](docs/Store.md) | **the physical format** (normative): segments, baselines, pending log, sharing |
-| [docs/Dom.md](docs/Dom.md) | node model, identity, serialization + span tables |
-| [docs/Transactions.md](docs/Transactions.md) | op semantics, validation, coalescing, change events |
-| [docs/History.md](docs/History.md) | undo/redo/branches, time travel, snapshots |
-| [docs/Rendering.md](docs/Rendering.md) | incremental pipeline, RenderDelta, JS host, the scene index |
-| [docs/Commands.md](docs/Commands.md) | the single write path: the command registry, gestures, agents and conflicts |
-| [docs/Editing.md](docs/Editing.md) | the editing verbs above raw transactions: move, resize, snap, paths |
-| [docs/Queries.md](docs/Queries.md) | document reads and the read cache |
-| [docs/Query.md](docs/Query.md) | scene queries: boxes, hit-testing, marquee |
-| [docs/Text.md](docs/Text.md) | text layout geometry and caret math |
-| [docs/Assets.md](docs/Assets.md) | images and fonts: references, storage, resolution |
-| [docs/Islands.md](docs/Islands.md) | linked drawings with their own history |
-| [docs/Artboards.md](docs/Artboards.md) | the artboard model and artboard-shaped editing |
-| [docs/Testing.md](docs/Testing.md) | fuzz targets, property suites, corpus parity, the headless suite |
-| [docs/Roadmap.md](docs/Roadmap.md) | milestone report and parity ledger (dated, informative) |
+| `cargo test --workspace` | the Rust test suite, including corpus parity against the compiler |
+| `npm run test:bridge --prefix packages/wasm` | build the Node bindings, edit, save, reopen in the Rust store and compare |
+| `npm run wasm:dev --prefix packages/wasm` | the web document bindings |
+| `npm run wasm:pathops --prefix packages/wasm` | the web worker bindings for boolean operations |
+| `cargo +nightly fuzz run <target>` | fuzz a decoder or the edit pipeline (run from `fuzz/`) |
 
-## The crates
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs
+`cargo fmt --check`, `cargo clippy -D warnings`, the Rust tests, both wasm
+targets, the bridge round trip and a minute of fuzzing on each push and
+pull request.
 
-Ten Rust crates. Each crate depends only on those
-above it. The two `-wasm` crates expose separate WebAssembly modules.
+## Documentation
 
-### The document
+The design documents in [`docs/`](docs) are normative: a change to an
+interface or to the format updates its document in the same commit.
 
-**`xsvg-dom`**: the document in memory, an arena XML tree whose nodes have
-stable ids that survive edits, undo and reloads. It parses xsvg source and
-serializes it back, with a table of where each fragment landed in the text.
-Its mutators do not restrict who calls them; the write path is `xsvg-edit`.
-See [Dom.md](docs/Dom.md).
-
-**`xsvg-edit`**: the op vocabulary (insert, remove, move, set attribute, edit
-text), how an op applies and is encoded, and the canonical order for
-concurrent histories. A transaction is a list of ops that applies whole
-or not at all and reports what it touched as a change set. See
-[Transactions.md](docs/Transactions.md) and [Format.md](docs/Format.md).
-
-**`xsvg-history`**: the commit graph, named refs (branches), undo and redo as
-groups of commits, and the plan for travel between two points in history. Pure data, no I/O: it says what to replay; other layers replay and
-save. See [History.md](docs/History.md).
-
-### On disk
-
-**`xsvg-store`**: the stored bytes, without touching the disk: wire types and
-codecs for commits, snapshots and save batches, and the debouncer that
-decides when to write pending work. The browser and the desktop shell
-exchange these bytes. See [Format.md](docs/Format.md) §6, §10.
-
-**`xsvg-store-log`**: the file format. An append-only set of
-content-addressed commit segments plus a private working set, stored as one
-packed `.xsvgdoc` file or an exploded directory. Two copies of a document
-merge by the union of their segments. It knows nothing about graphics. See
-[Store.md](docs/Store.md).
-
-### On screen
-
-**`xsvg-render`**: classifies what each change set dirtied, recompiles only
-those fragments (and whatever borrows from them) through the xsvg compiler,
-and assembles a `RenderDelta` for the host to patch into the live SVG. A
-verifier can check any delta against a full compile. See
-[Rendering.md](docs/Rendering.md).
-
-**`xsvg-path`**: path geometry, `d` in and `d` out, with no dependency on the
-document. It parses path data, addresses anchors by ordinal, exposes their
-curve handles, and performs pen and direct-select edits: move, smooth,
-retract, reshape a segment, carry a part through a transform. See
-[Editing.md](docs/Editing.md) §8.
-
-### The boundary
-
-**`xsvg-kit-wasm`**: all of the above as one wasm module. JavaScript holds a
-`KitDoc` handle and passes node ids as strings. It can transact, undo,
-pull a render delta and export a save batch. The
-document never leaves Rust memory.
-
-**`xsvg-pathops-wasm`**: the curve-keeping boolean engine (upstream
-`xsvg-path-ops`) as a *separate* wasm module, never linked into the module
-that holds the document, because the engine can panic or grow without bound.
-The host runs it in a Worker with a memory cap and a timeout, and falls back
-to the compiler's flattened path. See [Editing.md](docs/Editing.md) §15.
-
-### Browser host
-
-Stylus owns the handwritten TypeScript host in its `frontend/host` package. It mounts SVG render deltas, indexes the live scene, supplies browser measurement callbacks and runs editor commands. Other clients can use the Rust crates or supply their own host for the generated WASM bindings.
-
-## Running it
-
-The compiler is a sibling checkout of [xsvg](https://github.com/visioncortex/xsvg). From the kit root:
-
-```sh
-cargo test --workspace
-npm run test:bridge --prefix packages/wasm    # build Node bindings, edit, save, reopen and check against the Rust store
-npm run wasm:dev --prefix packages/wasm       # web document bindings
-npm run wasm:pathops --prefix packages/wasm   # web worker bindings
-```
+- [Architecture.md](docs/Architecture.md): what belongs in xsvg-kit and what belongs in an editor
+- [Format.md](docs/Format.md) · [Store.md](docs/Store.md): the logical and the physical file format
+- [History.md](docs/History.md): undo, redo, branches and checkouts
+- [Rendering.md](docs/Rendering.md): the incremental pipeline
 
 ## License
 
-xsvg-kit is [GPL-3.0](LICENSE). The [xsvg](https://github.com/visioncortex/xsvg) format and compiler are MIT.
+[GPL-3.0](LICENSE) © 2026 Seafire Software Limited.
 
-Viewers, converters, renderers, and any tool that *reads* documents can build
-on the MIT core. If the GPL doesn't fit what you're building, get in touch;
-other arrangements are possible. To contribute, see
+The xsvg format and compiler are MIT, so tools that only read documents can
+build on them freely. If the GPL does not fit what you are building, get in
+touch; other arrangements are possible. To contribute, see
 [CONTRIBUTING.md](CONTRIBUTING.md).

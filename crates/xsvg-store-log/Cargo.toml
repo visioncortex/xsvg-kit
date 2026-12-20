@@ -1,14 +1,16 @@
 [package]
 name = "xsvg-store-log"
-version = "0.0.0"
+version = "0.3.0"
 edition = "2021"
-description = "The xsvg document store: an append-only set of content-addressed commit segments plus a private working set. The codec version bytes are the executable form of docs/Store.md."
+description = "The xsvg project store: an append-only set of content-addressed commit segments, packed into one file or kept as a directory."
 license = "GPL-3.0-only"
+repository = "https://github.com/visioncortex/xsvg-kit"
+readme = "README.md"
 
 [dependencies]
-xsvg-store = { path = "../xsvg-store" }
-xsvg-dom = { path = "../xsvg-dom" }
-xsvg-edit = { path = "../xsvg-edit" }
+xsvg-store = { path = "../xsvg-store", version = "0.3.0" }
+xsvg-dom = { path = "../xsvg-dom", version = "0.3.0" }
+xsvg-edit = { path = "../xsvg-edit", version = "0.3.0" }
 serde_json = "1"
 tempfile = "3"
 serde = { version = "1", features = ["derive"] }

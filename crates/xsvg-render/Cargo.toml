@@ -1,13 +1,15 @@
 [package]
 name = "xsvg-render"
-version = "0.0.0"
+version = "0.3.0"
 edition = "2021"
 license = "GPL-3.0-only"
-description = "xsvg-kit incremental render layer: dirty classifier, delta assembly, verifier (docs/Rendering.md)"
+description = "Incremental rendering for xsvg documents: recompiles only what an edit touched and assembles render deltas."
+repository = "https://github.com/visioncortex/xsvg-kit"
+readme = "README.md"
 
 [dependencies]
-xsvg-dom = { path = "../xsvg-dom" }
-xsvg-edit = { path = "../xsvg-edit" }
+xsvg-dom = { path = "../xsvg-dom", version = "0.3.0" }
+xsvg-edit = { path = "../xsvg-edit", version = "0.3.0" }
 xsvg-core = { version = "0.3.2", features = ["compile"] }
 serde = { version = "1", features = ["derive"] }
 

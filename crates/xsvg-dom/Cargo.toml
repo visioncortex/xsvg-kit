@@ -1,9 +1,11 @@
 [package]
 name = "xsvg-dom"
-version = "0.0.0"
+version = "0.3.0"
 edition = "2021"
-description = "Retained XML DOM for xsvg documents — arena tree, stable NodeIds, serialization with fragment spans. See docs/Dom.md."
+description = "Retained XML tree for xsvg documents: arena nodes with stable ids, parsing, serialization with fragment spans, and the asset and document reference grammar."
 license = "GPL-3.0-only"
+repository = "https://github.com/visioncortex/xsvg-kit"
+readme = "README.md"
 
 [features]
 # Derives `arbitrary::Arbitrary` on boundary types (RawNode/RawName/NodeId) for fuzzing.

@@ -1,9 +1,13 @@
 [package]
 name = "xsvg-pathops-wasm"
-version = "0.0.0"
+version = "0.3.0"
 edition = "2021"
-description = "The curve-keeping boolean algebra (xsvg-path-ops) as its own wasm module, for a host to run in a Worker with a memory cap and a timeout: never linked into the module that holds the document."
+description = "The xsvg-path-ops boolean engine as a separate WebAssembly module, for a host to run in a worker under a memory cap and a timeout."
 license = "GPL-3.0-only"
+repository = "https://github.com/visioncortex/xsvg-kit"
+readme = "README.md"
+# Shipped as built WebAssembly on the GitHub release, not on crates.io.
+publish = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]

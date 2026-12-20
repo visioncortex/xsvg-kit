@@ -1,16 +1,18 @@
 [package]
 name = "xsvg-edit"
-version = "0.0.0"
+version = "0.3.0"
 edition = "2021"
-description = "Ops, transactions and change events for xsvg documents. See docs/Transactions.md and docs/Format.md."
+description = "Operations, transactions and change sets for xsvg documents: the single write path and its encoding."
 license = "GPL-3.0-only"
+repository = "https://github.com/visioncortex/xsvg-kit"
+readme = "README.md"
 
 [features]
 # Derives `arbitrary::Arbitrary` on the op types for fuzz targets.
 fuzzing = ["dep:arbitrary", "xsvg-dom/fuzzing"]
 
 [dependencies]
-xsvg-dom = { path = "../xsvg-dom" }
+xsvg-dom = { path = "../xsvg-dom", version = "0.3.0" }
 serde = { version = "1", features = ["derive"] }
 postcard = { version = "1", features = ["use-std"] }
 roxmltree = "0.20"

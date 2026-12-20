@@ -1,5 +1,4 @@
 /target
-Cargo.lock
 node_modules/
 dist/
 pkg/
@@ -9,3 +8,4 @@ fuzz/target/
 fuzz/corpus/
 fuzz/artifacts/
 pkg-*/
+fuzz/Cargo.lock

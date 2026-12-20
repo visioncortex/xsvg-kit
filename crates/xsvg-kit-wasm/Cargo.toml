@@ -1,21 +1,25 @@
 [package]
 name = "xsvg-kit-wasm"
-version = "0.0.0"
+version = "0.3.0"
 edition = "2021"
-description = "wasm-bindgen boundary for the xsvg editor core: document handles, transactional edits, history, render, persist bridge."
+description = "WebAssembly bindings for xsvg-kit: document handles, transactions, history, rendering and persistence for JavaScript hosts."
 license = "GPL-3.0-only"
+repository = "https://github.com/visioncortex/xsvg-kit"
+readme = "README.md"
+# Shipped as built WebAssembly on the GitHub release, not on crates.io.
+publish = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-xsvg-dom-query = { path = "../xsvg-dom-query" }
-xsvg-dom = { path = "../xsvg-dom" }
-xsvg-edit = { path = "../xsvg-edit" }
-xsvg-history = { path = "../xsvg-history" }
-xsvg-store = { path = "../xsvg-store" }
-xsvg-render = { path = "../xsvg-render" }
-xsvg-path = { path = "../xsvg-path" }
+xsvg-dom-query = { path = "../xsvg-dom-query", version = "0.3.0" }
+xsvg-dom = { path = "../xsvg-dom", version = "0.3.0" }
+xsvg-edit = { path = "../xsvg-edit", version = "0.3.0" }
+xsvg-history = { path = "../xsvg-history", version = "0.3.0" }
+xsvg-store = { path = "../xsvg-store", version = "0.3.0" }
+xsvg-render = { path = "../xsvg-render", version = "0.3.0" }
+xsvg-path = { path = "../xsvg-path", version = "0.3.0" }
 xsvg-core = { version = "0.3.2", features = ["compile"] }
 xsvg-wasm = "0.3.2"
 wasm-bindgen = "0.2"
