@@ -1030,10 +1030,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
-name = "xpath-eval"
-version = "0.4.0"
-
-[[package]]
 name = "xsvg-core"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1063,9 +1059,9 @@ dependencies = [
 name = "xsvg-dom-query"
 version = "0.3.0"
 dependencies = [
- "xpath-eval",
  "xsvg-dom",
  "xsvg-edit",
+ "xsvg-xpath-eval",
 ]
 
 [[package]]
@@ -1229,6 +1225,12 @@ dependencies = [
  "xsvg-core",
  "xsvg-plugin",
 ]
+
+[[package]]
+name = "xsvg-xpath-eval"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f45610755a53064409206aaeb67f59409e17d7d939100d9d6961b2751aac5a43"
 
 [[package]]
 name = "yansi"

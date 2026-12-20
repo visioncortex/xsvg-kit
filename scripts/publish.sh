@@ -9,9 +9,8 @@
 # Which Rust crates ship is read from the Cargo manifests themselves: a crate with
 # `publish = false` is skipped, and the rest go to crates.io in dependency order,
 # so a crate added to the workspace is released without touching this script.
-# Today that is xsvg-dom, xsvg-edit, xsvg-history, xsvg-path, xsvg-store,
-# xsvg-render and xsvg-store-log. xsvg-dom-query and the two -wasm crates are
-# held back (see their manifests).
+# Today that is every crate but the two -wasm crates, which ship as built
+# modules on the GitHub release instead (see their manifests).
 #
 # Both phases are the release.
 #

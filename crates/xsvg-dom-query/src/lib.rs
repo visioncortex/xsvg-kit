@@ -92,9 +92,10 @@ pub fn query_elements_with_budget(
         .collect()
 }
 
-// Preserve upstream attribution in distributed Wasm modules as well as sources.
+// Preserve xpath-eval's MIT attribution in distributed Wasm modules as well as
+// sources: the evaluator is linked in, from xsvg-xpath-eval.
 #[cfg(target_arch = "wasm32")]
 #[used]
 #[link_section = "license.xpath-eval"]
-static XPATH_LICENSE: [u8; include_bytes!("../../../vendor/xpath-eval/LICENSE").len()] =
-    *include_bytes!("../../../vendor/xpath-eval/LICENSE");
+static XPATH_LICENSE: [u8; include_bytes!("../LICENSE-xpath-eval").len()] =
+    *include_bytes!("../LICENSE-xpath-eval");

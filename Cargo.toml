@@ -1,10 +1,8 @@
 # xsvg-kit: the .xsvgproj project format and the engine that edits it.
 # The compiler comes from crates.io (xsvg-core); every crate shares one version,
-# set by scripts/bump.mjs. vendor/xpath-eval is a patched dependency of
-# xsvg-dom-query, kept out of the workspace.
+# set by scripts/bump.mjs.
 [workspace]
 resolver = "2"
-exclude = ["vendor/xpath-eval"]
 members = [
     "crates/xsvg-dom-query",
     "crates/xsvg-dom",

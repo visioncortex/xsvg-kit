@@ -22,5 +22,5 @@ and checkouts, content-addressed and versioned assets, and incremental rendering
 - **Project checkpoints.** A checkpoint records every document's commit, and restoring it returns the whole project to that moment.
 - **Incremental rendering.** An edit recompiles only the fragments it touched through xsvg-core 0.3.2, and a verifier checks any render delta against a full compile.
 - **Path geometry.** Path data is addressed by anchor ordinal, with curve handles and the edits a pen or direct-select tool performs.
-- **XPath queries.** `xsvg-dom-query` answers read-only XPath queries over a document; it is not on crates.io yet because it depends on a patched copy of `xpath-eval`.
+- **XPath queries.** `xsvg-dom-query` answers read-only XPath queries over a document within a work budget, on `xsvg-xpath-eval`, a soft fork of `xpath-eval`.
 - **WebAssembly modules.** `xsvg-kit-wasm` exposes documents, transactions, history, rendering and save batches to JavaScript, and `xsvg-pathops-wasm` runs the curve-keeping boolean engine in a worker.

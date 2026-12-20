@@ -6,12 +6,12 @@ license = "GPL-3.0-only"
 description = "Read-only XPath queries over xsvg document trees."
 repository = "https://github.com/visioncortex/xsvg-kit"
 readme = "README.md"
-# Held back: depends on a patched copy of xpath-eval in vendor/, which crates.io cannot take.
-publish = false
 
 [dependencies]
 xsvg-dom = { path = "../xsvg-dom", version = "0.3.0" }
-xpath-eval = { path = "../../vendor/xpath-eval" }
+# xpath-eval with a per-query work budget and namespace checks, published from
+# the soft fork visioncortex/xsvg-kit-utils; the library is still `xpath_eval`
+xpath-eval = { package = "xsvg-xpath-eval", version = "0.4.0" }
 
 [dev-dependencies]
 xsvg-edit = { path = "../xsvg-edit" }
