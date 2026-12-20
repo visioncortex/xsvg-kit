@@ -802,11 +802,10 @@ impl RenderState {
                     continue;
                 };
                 match top_of(dom, root, d) {
-                    Some(t) if t == d => {
-                        if !dirty.contains(&d) {
-                            dirty.push(d);
-                        }
-                    }
+                    // a top-level fragment is dirty itself, once; a node
+                    // inside one dirties its unit
+                    Some(t) if t == d && !dirty.contains(&d) => dirty.push(d),
+                    Some(t) if t == d => {}
                     Some(t) => add_unit(t, d, false, &mut dirty, &mut units),
                     None => {}
                 }

@@ -1623,6 +1623,7 @@ impl KitDoc {
     /// Offsets in UTF-16 units; returns the caret's UTF-16 offset in `first`.
     /// One commit on the typing lane (label + coalesce key).
     #[wasm_bindgen(js_name = spliceTextItems)]
+    #[allow(clippy::too_many_arguments)]
     pub fn splice_text_items(
         &mut self,
         first: &str,
@@ -1886,6 +1887,7 @@ impl KitDoc {
     /// commit; a `coalesce` key joins it to the typing run it styles (the
     /// pending-style lane: the typed text and its style undo as one step).
     #[wasm_bindgen(js_name = styleTextRange)]
+    #[allow(clippy::too_many_arguments)]
     pub fn style_text_range(
         &mut self,
         node: &str,

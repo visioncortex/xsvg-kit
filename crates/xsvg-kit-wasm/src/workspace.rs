@@ -15,11 +15,11 @@ use std::rc::Rc;
 
 use wasm_bindgen::prelude::*;
 use xsvg_core::Resolver;
+use xsvg_dom::refs::{doc_hex, doc_refs_in, parse_doc_hex, parse_doc_ref};
 use xsvg_dom::{
     serialize_fragment_shell, serialize_subtree, serialize_subtree_shell, ContentHash, Dom, NodeId,
     DOC_NODE,
 };
-use xsvg_dom::refs::{doc_hex, doc_refs_in, parse_doc_hex, parse_doc_ref};
 
 /// Published groups keep their children separately. Editing text beside a large
 /// path then replaces only the text and the small shells along its ancestor chain.

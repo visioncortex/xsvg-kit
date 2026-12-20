@@ -282,10 +282,14 @@ fn normalize_leaf(tx: &mut Txn, leaf: NodeId) -> Result<(), EditError> {
     Ok(())
 }
 
+/// One styled run: its start and end in the box's text, and its own
+/// presentation attributes.
+pub type TextRun = (usize, usize, Vec<(String, String)>);
+
 /// The read side: the box's editable value decomposed into styled runs —
 /// `(start, end, attrs)` with offsets in BYTES of the value (the binding
 /// converts to UTF-16 for JS). Plain stretches carry no entry.
-pub fn text_runs(dom: &Dom, tbox: NodeId) -> Vec<(usize, usize, Vec<(String, String)>)> {
+pub fn text_runs(dom: &Dom, tbox: NodeId) -> Vec<TextRun> {
     let mut out = Vec::new();
     let mut at = 0usize;
     for (i, leaf) in leaves(dom, tbox).iter().copied().enumerate() {
