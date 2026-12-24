@@ -1,6 +1,6 @@
 //! Fuzz target `archive_ingest` — docs/Testing.md §2.6.
 //!
-//! **The highest-exposure input in the repo**: a `.xsvgdoc` arrives by email
+//! **The highest-exposure input in the repo**: a `.xsvgproj` arrives by email
 //! from anyone. Arbitrary bytes go through tar header parsing, entry decoding,
 //! the name grammar, the piece hash check, and both consumers (open-packed and
 //! explode-to-directory).
@@ -44,7 +44,7 @@ fuzz_target!(|data: &[u8]| {
     }
 
     // 3. Open it as a packed document and drive the read paths.
-    let doc = root.join("in.xsvgdoc");
+    let doc = root.join("in.xsvgproj");
     if std::fs::write(&doc, data).is_err() {
         return;
     }

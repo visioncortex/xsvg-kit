@@ -4,7 +4,7 @@
 stored beside its history, resolved for rendering, and inserted by verbs.
 Assets are images; embedded fonts use the same seam. Crates/packages:
 `xsvg-store` (the reference grammar, I/O-free), `xsvg-store-log` (the store
-seam and the `.xsvgdoc` entries), `xsvg-kit-wasm` (hashing at the boundary),
+seam and the `.xsvgproj` entries), `xsvg-kit-wasm` (hashing at the boundary),
 `../Stylus/frontend/host` (`src/assets.ts`, the resolver in `src/host.ts`, the
 verb in `src/editing.ts`). Expands [Format.md](Format.md) §8 and
 [Store.md](Store.md) §9.
@@ -50,7 +50,7 @@ pub trait AssetStore {
   under their own hash and reports a disagreeing entry name as a diagnostic.
 - `LogStore` implements the trait as the **standalone single-document
   convention**: `<store>/assets/<hex>` in the exploded form, `assets/<hex>`
-  entries in the packed `.xsvgdoc` ([Store.md](Store.md) §2.1). Packing
+  entries in the packed `.xsvgproj` ([Store.md](Store.md) §2.1). Packing
   carries every asset the store holds. `import_archive` unions assets the way
   it unions pieces.
 
@@ -149,7 +149,7 @@ declared**: a PNG's pHYs chunk and JPEG's density are ignored.
 | Kit (mechanism) | App (policy & chrome) |
 |---|---|
 | reference grammar, hashing, sniffing, fit maths | file pickers, drop targets, paste policy |
-| `AssetStore` trait + `LogStore` impl; `.xsvgdoc` `assets/*`; referenced/unreferenced answers | where bytes live (project dir, IndexedDB, CDN); when to collect |
+| `AssetStore` trait + `LogStore` impl; `.xsvgproj` `assets/*`; referenced/unreferenced answers | where bytes live (project dir, IndexedDB, CDN); when to collect |
 | `AssetUrls` + the reconcile rewrite + `resolveAssets()` | URL scheme choice (blob vs custom protocol), lifecycle/revocation timing |
 | `insertImage`, `inlineAssets` | which export flavour to offer, size limits, format allow-lists |
 

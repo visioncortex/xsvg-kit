@@ -36,7 +36,7 @@ fn wasm_batch_survives_the_native_store() {
 
     // …and the reloaded document materializes to the wasm side's exact SHA-1.
     let mut store = LogStore::open(&path).unwrap();
-    let packed = tmp.path().join("moved.xsvgdoc");
+    let packed = tmp.path().join("moved.xsvgproj");
     std::fs::write(&packed, store.pack(false).unwrap()).unwrap();
     let mut transferred = LogStore::open_packed(&packed, &tmp.path().join("new-cache")).unwrap();
     let provenance = transferred.load().unwrap().document_origin.unwrap();

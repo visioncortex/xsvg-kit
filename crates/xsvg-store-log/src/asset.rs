@@ -4,7 +4,7 @@
 //!
 //! [`LogStore`](crate::LogStore) implements the trait as the standalone
 //! single-document convention (`assets/` beside the pieces, `assets/*`
-//! entries in a packed `.xsvgdoc`). An application with a project-wide
+//! entries in a packed `.xsvgproj`). An application with a project-wide
 //! content-addressed directory implements it once and shares it across
 //! documents.
 

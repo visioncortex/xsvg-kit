@@ -1266,7 +1266,7 @@ fn hazard_c_compaction_does_not_strand_unpublished_work() {
 }
 
 // ------------------------------------------------ the packed representation
-// A `.xsvgdoc` is the document as users know it: one file, mailable,
+// A `.xsvgproj` is the document as users know it: one file, mailable,
 // double-clickable (`docs/Store.md` §2.1).
 
 #[test]
@@ -1303,10 +1303,10 @@ fn a_document_packs_and_explodes_losslessly() {
 
 #[test]
 fn a_packed_document_edits_in_place() {
-    // Double-click a .xsvgdoc, draw, close, reopen — with the working set in
+    // Double-click a .xsvgproj, draw, close, reopen — with the working set in
     // host storage, never inside the file (§2.4).
     let home = tempfile::tempdir().unwrap();
-    let doc = home.path().join("poster.xsvgdoc");
+    let doc = home.path().join("poster.xsvgproj");
     let cache_root = home.path().join("app-cache");
 
     let mut repo = Repo::new(1);
@@ -1400,7 +1400,7 @@ fn a_packed_document_carries_no_private_state() {
 
     // A recipient claims its own identity rather than inheriting.
     let their_home = tempfile::tempdir().unwrap();
-    let their_doc = their_home.path().join("received.xsvgdoc");
+    let their_doc = their_home.path().join("received.xsvgproj");
     std::fs::write(&their_doc, &packed).unwrap();
     let theirs = LogStore::open_packed(&their_doc, &their_home.path().join("cache")).unwrap();
     assert_ne!(theirs.site(), 0);
@@ -1558,7 +1558,7 @@ fn a_truncated_document_opens_to_what_survived() {
 
     // Half a file — an interrupted download, a truncated attachment.
     let home = tempfile::tempdir().unwrap();
-    let doc = home.path().join("half.xsvgdoc");
+    let doc = home.path().join("half.xsvgproj");
     std::fs::write(&doc, &packed[..packed.len() / 2]).unwrap();
 
     let mut store = LogStore::open_packed(&doc, &home.path().join("cache"))
@@ -1616,7 +1616,7 @@ fn a_packed_document_carries_its_assets() {
 
     // open packed in place: same answer, and a put lands in the file
     let home = tempfile::tempdir().unwrap();
-    let file = home.path().join("deck.xsvgdoc");
+    let file = home.path().join("deck.xsvgproj");
     std::fs::write(&file, &packed).unwrap();
     let mut in_place = LogStore::open_packed(&file, &home.path().join("cache")).unwrap();
     assert_eq!(

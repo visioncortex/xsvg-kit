@@ -2,7 +2,7 @@
 
 **Status: normative** (decided and implemented 2026-09-27; §10 is the one
 open upstream item). How a document places another document that keeps its
-own history inside the same `.xsvgdoc`. Builds on
+own history inside the same `.xsvgproj`. Builds on
 [Assets.md](Assets.md) (external bytes), [Store.md](Store.md) (the
 container), [Rendering.md](Rendering.md) (dirty classification), and upstream
 Specification §4.2 (cross-file `<use>` links). Territory per
@@ -16,7 +16,7 @@ refs and HEAD, undo and site clock. The **container** places it with
 `<use href="xsvg-doc://<island id>" x y width height>`, which the upstream
 compiler bakes into a nested `<svg>` sized by the island's viewBox. The link
 is **live**: it renders the island's current state and records no version.
-Both live in one `.xsvgdoc`, a **bundle** of piece sets with one root.
+Both live in one `.xsvgproj`, a **bundle** of piece sets with one root.
 
 ## 2. External nodes: the two forms
 

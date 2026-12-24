@@ -51,7 +51,7 @@ pub enum Durability {
 enum Backing {
     /// A directory of loose piece files — what a workspace embeds (§2.2).
     Directory(PathBuf),
-    /// One `.xsvgdoc` tar (§2.1), shared by every piece set it bundles
+    /// One `.xsvgproj` tar (§2.1), shared by every piece set it bundles
     /// (`docs/Islands.md` §6): this store sees the entries under `prefix`
     /// (`""` for the root document, `docs/<id>/` for an island). The archive
     /// is held in memory and rewritten atomically on change: publishes happen
@@ -267,7 +267,7 @@ impl LogStore {
         Ok(store)
     }
 
-    /// Open a **packed** document — one `.xsvgdoc` file (`docs/Store.md`
+    /// Open a **packed** document — one `.xsvgproj` file (`docs/Store.md`
     /// §2.1). Creates it if absent.
     ///
     /// The private working set cannot live inside a file that gets mailed
@@ -470,7 +470,7 @@ impl LogStore {
         }
     }
 
-    /// Serialize this store's piece set as a `.xsvgdoc` archive (§2.1) —
+    /// Serialize this store's piece set as a `.xsvgproj` archive (§2.1) —
     /// "share as file". `with_refs` includes the advisory refs seed so branch
     /// names travel; never include it when the recipient should start clean.
     ///
@@ -601,7 +601,7 @@ impl LogStore {
         &self.quarantined
     }
 
-    /// The store's location: the directory, or the `.xsvgdoc` file.
+    /// The store's location: the directory, or the `.xsvgproj` file.
     pub fn path(&self) -> PathBuf {
         match &self.backing {
             Backing::Directory(dir) => dir.clone(),
@@ -609,7 +609,7 @@ impl LogStore {
         }
     }
 
-    /// True when this store is one packed `.xsvgdoc` file rather than a
+    /// True when this store is one packed `.xsvgproj` file rather than a
     /// directory (`docs/Store.md` §2).
     pub fn is_packed(&self) -> bool {
         matches!(self.backing, Backing::Packed { .. })
@@ -1460,7 +1460,7 @@ fn decode_origin(bytes: &[u8]) -> Result<DocumentOrigin, StoreError> {
         .ok_or_else(|| StoreError::Corrupt("invalid document origin".into()))
 }
 
-/// Explode a `.xsvgdoc` into a store directory (`docs/Store.md` §2.3) — what
+/// Explode a `.xsvgproj` into a store directory (`docs/Store.md` §2.3) — what
 /// dropping a document into a workspace does.
 ///
 /// Only grammar-matching pieces and assets are written, and each is written

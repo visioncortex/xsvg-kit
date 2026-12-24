@@ -9,7 +9,7 @@ ops, commits, the DAG, refs semantics, canonical linearization, and total apply.
 **Scope: exactly one document.** Workspace concerns belong to the embedding
 application (stylus `docs/VersionControl.md`). Two physical representations (§2):
 
-- the **packed document file** (`.xsvgdoc`), a single file;
+- the **packed document file** (`.xsvgproj`), a single file;
 - the **exploded store directory**, which a workspace embeds.
 
 MUST, MUST NOT, SHOULD, MAY are per RFC 2119.
@@ -34,13 +34,13 @@ The store is a **set of immutable pieces**: commit segments (§4) and baselines
 (§6), identified by their grammar names (Appendix A). All rules on pieces are
 independent of representation.
 
-### 2.1 Packed: the document file (`.xsvgdoc`)
+### 2.1 Packed: the document file (`.xsvgproj`)
 
 One file: a **USTAR/PAX tar archive** of the piece set.
 
 Entries, in order:
 
-- `xsvgdoc`: MUST be first. Content:
+- The manifest entry is named `xsvgdoc` and MUST be first. Its payload is
   `byte 0: manifest codec version (current: 1)`, then
   `postcard(Manifest { doc: u128, store_version: u32 })`.
 - Optional `origin-<document-id hex32>.json` per member (under its `docs/<id>/`
@@ -458,7 +458,7 @@ the packed `xsvgdoc`/`refs`/`assets/*` entries (§2.1).
 
 | Was (SQLite) | Now (store) |
 |---|---|
-| one `.xsvgdoc` database file | one piece set, packed (`.xsvgdoc` tar) or exploded (`.xsvgstore` directory), plus a private working set |
+| one SQLite database file | one piece set, packed (`.xsvgproj` tar) or exploded (`.xsvgstore` directory), plus a private working set |
 | WAL + transactions | `pending.log` frames (CRC, truncate-on-recovery) + atomic renames |
 | `site_next` allocation in `meta` | random u32 site claim + re-roll (§3.2) |
 | `snapshots` table | private `snap-*.bin` + shared baselines |

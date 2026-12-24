@@ -1,4 +1,4 @@
-//! The packed representation — `.xsvgdoc`, a tar of the piece set
+//! The packed representation — `.xsvgproj`, a tar of the piece set
 //! (`docs/Store.md` §2.1).
 //!
 //! Tar, not zip, because the piece set is append-only and tar is the one
@@ -9,7 +9,7 @@
 //! symlinks, device nodes — cannot express themselves here. Anything that is
 //! not a plain file with a name we recognize is ignored.
 //!
-//! A `.xsvgdoc` arrives by email from anyone. This module is the store's
+//! A `.xsvgproj` arrives by email from anyone. This module is the store's
 //! highest-exposure input; it is fuzzed as `archive_ingest`.
 
 use std::io::{self, Read, Seek, SeekFrom};

@@ -8,7 +8,7 @@
 //! graphics knowledge, and no replay of its own — the core materializes state
 //! and hands snapshots back.
 //!
-//! Two representations carry the same piece set: **packed** — one `.xsvgdoc`
+//! Two representations carry the same piece set: **packed** — one `.xsvgproj`
 //! tar file, the document as users know it — and **exploded** — a directory,
 //! what a workspace embeds so file-level sync stays conflict-free.
 //!

@@ -12,13 +12,13 @@ milestone-sized arc lands.
 | M0 | Design docs | **Done, and grew.** The planned set shipped; [Editing.md](Editing.md), [Query.md](Query.md), [Artboards.md](Artboards.md), [Store.md](Store.md) and [Text.md](Text.md) were added. |
 | M1 | Format foundations | **Done.** Six self-inverse ops, postcard codec + version byte, total apply, canonical linearization ([Format.md](Format.md) §3/§9); fuzz targets in `fuzz/`, property suites ([Testing.md](Testing.md)). |
 | M2 | History DAG | **Done.** Commits, refs/HEAD, undo groups, fork-on-edit, checkout planning ([History.md](History.md)). Exposed through wasm (`checkout`, `branch`, `checkoutBranch`, refs, head). |
-| M3 | Storage | **Done, redesigned.** The append-only **piece-set log store** (`xsvg-store-log`) replaced the planned SQLite/sea-orm container: commit segments, baselines + compaction, frontiers, the private working set, total salvage, `.xsvgdoc` tar packing ([Store.md](Store.md), Appendix B). No longer native-only. |
+| M3 | Storage | **Done, redesigned.** The append-only **piece-set log store** (`xsvg-store-log`) replaced the planned SQLite/sea-orm container: commit segments, baselines + compaction, frontiers, the private working set, total salvage, `.xsvgproj` tar packing ([Store.md](Store.md), Appendix B). No longer native-only. |
 | M4 | XML DOM | **Done.** roxmltree import, Verbatim serializer + span tables, corpus round-trip and byte-equal compile parity ([Dom.md](Dom.md)). |
 | M5 | Transactions + upstream seams | **Done.** Txn builder with validation/rollback, ChangeSets/observers ([Transactions.md](Transactions.md)). Upstream: NodeKeys seam, `dependents_multi_impl`, fragment stale-theme fix, `test-doubles` feature. |
 | M6 | wasm + host, full-compile | **Done.** `Doc` handles, events, the demo editing dataset files with undo. |
 | M7 | Incremental patching | **Done.** Dirty classifier, `RenderDelta`, anchor reconcile, microtask scheduler, fallback table, exact-string debug verifier ([Rendering.md](Rendering.md)). |
 | M8 | Polish lanes | **Mostly done.** Reorder deltas, `rootOpenTag` sync, the gesture lane (`quality: "fast"`), Pretty export (`exportXsvg`). **Open:** the *debounced incremental* persist bridge; today it ships whole-history batches (`exportBatch`/`importBatch`). The "minimal Tauri shell" moved to app territory ([Vision.md](Vision.md)). |
-| M9 | Slides enablers | **Four of four done.** Slide facades incl. duplicate-with-id-remap and viewport growth ([Artboards.md](Artboards.md)); multi-view delta bus + filmstrip; text caret geometry (now the text tier below); the asset pipeline (2026-09-26, [Assets.md](Assets.md)): reference grammar, `AssetStore` seam, `.xsvgdoc` assets, whole-history liveness, BLAKE3, `insertImage`, `inlineAssets`. |
+| M9 | Slides enablers | **Four of four done.** Slide facades incl. duplicate-with-id-remap and viewport growth ([Artboards.md](Artboards.md)); multi-view delta bus + filmstrip; text caret geometry (now the text tier below); the asset pipeline (2026-09-26, [Assets.md](Assets.md)): reference grammar, `AssetStore` seam, `.xsvgproj` assets, whole-history liveness, BLAKE3, `insertImage`, `inlineAssets`. |
 
 **Landed beyond the plan:**
 
@@ -37,7 +37,7 @@ milestone-sized arc lands.
   one commit on release.
 - **Assets and islands** ([Assets.md](Assets.md), [Islands.md](Islands.md),
   2026-09-26/27): content-addressed pictures and live-linked drawings,
-  bundled in one `.xsvgdoc`.
+  bundled in one `.xsvgproj`.
 - **The text tier** ([Text.md](Text.md), all seven sections): multiline
   textboxes; soft breaks (`\v` ↔ `<tbreak/>`); list-item
   split/merge/nest/escalate; caret and selection; IME composition and
@@ -100,7 +100,7 @@ pagination) is a non-goal.
 
 **Have:** images as content-addressed assets; artboards with full facades;
 filmstrip multi-view; snap/align/distribute/lint; marquee + hit-testing; the
-transform box; branch-shaped undo; single-file `.xsvgdoc`; a shape vocabulary
+transform box; branch-shaped undo; single-file `.xsvgproj`; a shape vocabulary
 beyond Slides (connectors, boolean ops, warp, mesh, charts, themes).
 
 **Need:**

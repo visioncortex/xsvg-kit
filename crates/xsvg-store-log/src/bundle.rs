@@ -1,5 +1,5 @@
 //! A bundle: one root document plus the islands it may link, in one
-//! `.xsvgdoc` or one store directory (`docs/Islands.md` §6).
+//! `.xsvgproj` or one store directory (`docs/Islands.md` §6).
 //!
 //! Every member is an ordinary [`LogStore`] — own pieces, own private
 //! working set, own site clock — so publish, union, compaction and salvage
@@ -78,7 +78,7 @@ impl Bundle {
         })
     }
 
-    /// Open or create a packed bundle — one `.xsvgdoc` — with every member's
+    /// Open or create a packed bundle — one `.xsvgproj` — with every member's
     /// private working set under `cache_root/<id>/` (`docs/Store.md` §2.4).
     pub fn open_packed(path: &Path, cache_root: &Path) -> Result<Self, StoreError> {
         Self::open_packed_durable(path, cache_root, Durability::Normal)
@@ -161,7 +161,7 @@ impl Bundle {
         Ok(self.islands.get_mut(&id).expect("just inserted"))
     }
 
-    /// Serialize the whole bundle as one `.xsvgdoc`: manifest, then the
+    /// Serialize the whole bundle as one `.xsvgproj`: manifest, then the
     /// root's entries, then each island's under `docs/<id>/`. Deterministic.
     pub fn pack(&mut self, with_refs: bool) -> Result<Vec<u8>, StoreError> {
         let manifest = Manifest {

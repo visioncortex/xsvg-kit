@@ -11,7 +11,7 @@ xsvg-kit adds:
    recorded, down to every action,
 3. a **durable file format** that contains the full editing history, with **git-like
    branches**. One document is one append-only piece set, packed as a single
-   `.xsvgdoc` file or exploded as a store directory, merged by
+   `.xsvgproj` file or exploded as a store directory, merged by
    union in either form ([Store.md](Store.md)),
 4. **incremental compilation & rendering**: editing one node re-lowers one fragment
    and patches one node in the browser DOM through a JS host.

@@ -16,7 +16,7 @@ One document is **one set of immutable pieces**: commit segments and baselines,
 each named by its content hash, in either of two representations
 ([Store.md](Store.md) §2):
 
-- **packed**: a single `.xsvgdoc` tar archive;
+- **packed**: a single `.xsvgproj` tar archive;
 - **exploded**: a store directory of loose piece files.
 
 The private working set (pending commits, refs/HEAD, local snapshots) never

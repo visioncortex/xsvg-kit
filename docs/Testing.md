@@ -45,7 +45,7 @@ nightly, time-boxed.
    through the store's file codecs ([Store.md](Store.md) §4.2, §6.1, §7.3). Typed
    errors, no panic or UB; a decoded value re-encodes canonically (the name's
    hash must reproduce).
-6. **`archive_ingest`**: arbitrary bytes as a packed `.xsvgdoc`
+6. **`archive_ingest`**: arbitrary bytes as a packed `.xsvgproj`
    ([Store.md](Store.md) §2.1): tar header parsing, hostile entry names
    (traversal, absolute paths, symlinks: all MUST be ignored, never
    materialized), size lies, truncated trailers, entry-name/content-hash
@@ -108,7 +108,7 @@ Every store test runs against real files on disk (tempdirs).
 ### 5.1 Durability & fidelity
 
 - Open/save/reopen round-trips in both representations ([Store.md](Store.md) §2),
-  exploded directory and packed `.xsvgdoc`; `pack`/`explode` round-trips preserve
+  exploded directory and packed `.xsvgproj`; `pack`/`explode` round-trips preserve
   the piece set.
 - One batch = one CRC-framed, fsynced `pending.log` frame.
 - Ack watermark correctness.

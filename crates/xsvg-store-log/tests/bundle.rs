@@ -1,6 +1,6 @@
 //! Bundle suite — `docs/Islands.md` §6, `docs/Testing.md` §5.
 //!
-//! A root document and the islands it links share one `.xsvgdoc` (or one
+//! A root document and the islands it links share one `.xsvgproj` (or one
 //! store directory); each member is an ordinary store with its own history.
 
 use xsvg_dom::{Dom, NodeId, RawName, RawNode, DOC_NODE};
@@ -189,7 +189,7 @@ fn a_bundle_packs_and_explodes_losslessly() {
 #[test]
 fn a_packed_bundle_edits_every_member_in_place() {
     let home = tempfile::tempdir().unwrap();
-    let file = home.path().join("deck.xsvgdoc");
+    let file = home.path().join("deck.xsvgproj");
     let cache = home.path().join("cache");
     let (island, root_doc, mut drawing) = {
         let mut bundle = Bundle::open_packed(&file, &cache).unwrap();
@@ -243,7 +243,7 @@ fn a_single_document_reader_leaves_islands_intact() {
     // document — it opens the root, and WRITING through it must not destroy
     // the entries it does not understand.
     let home = tempfile::tempdir().unwrap();
-    let file = home.path().join("deck.xsvgdoc");
+    let file = home.path().join("deck.xsvgproj");
     let cache = home.path().join("cache");
     let island = {
         let mut bundle = Bundle::open_packed(&file, &cache).unwrap();
@@ -435,7 +435,7 @@ fn origin_survives_bundle_transport_without_private_refs() {
         })
         .unwrap();
     let bytes = bundle.pack(false).unwrap();
-    let path = home.path().join("copy.xsvgdoc");
+    let path = home.path().join("copy.xsvgproj");
     std::fs::write(&path, &bytes).unwrap();
     let mut reopened = Bundle::open_packed(&path, &home.path().join("foreign-cache")).unwrap();
     assert_eq!(
